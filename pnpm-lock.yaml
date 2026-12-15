@@ -63,8 +63,8 @@ importers:
         specifier: ^18.0.10
         version: 18.0.10
       expo-server-sdk:
-        specifier: ^7.0.0
-        version: 7.2.0
+        specifier: ^8.0.0
+        version: 8.0.0
       framer-motion:
         specifier: ^14.14.0
         version: 14.14.0(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
@@ -437,8 +437,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/validation
       expo-server-sdk:
-        specifier: ^7.0.0
-        version: 7.2.0
+        specifier: ^8.0.0
+        version: 8.0.0
       fastify:
         specifier: ^5.2.0
         version: 5.12.8
@@ -2479,8 +2479,8 @@ packages:
     resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
     engines: {node: '>=18.0.0'}
 
-  expo-server-sdk@7.2.0:
-    resolution: {integrity: sha512-np157Ylo2X+aX3VYazXoXNc/akSskzEzHmVkxlGlkzOTVkSRgzBk93BX/8fjl6+O7KfimyWx5JJmoa+D5KgXdQ==}
+  expo-server-sdk@8.0.0:
+    resolution: {integrity: sha512-AN0JuacmrO32hxv95EPqPfPIRqj0neCnh0ooxQFAd3lkJXu4ytWduvxzawzHEOSn4jV/1vx8xbtOXpuVV9Tg3Q==}
     engines: {node: '>=22.12.0'}
 
   extend@3.0.2:
@@ -6022,11 +6022,10 @@ snapshots:
 
   eventsource-parser@3.1.1: {}
 
-  expo-server-sdk@7.2.0:
+  expo-server-sdk@8.0.0:
     dependencies:
       promise-limit: 2.7.0
       promise-retry: 2.0.1
-      undici: 7.30.5
 
   extend@3.0.2: {}
 
@@ -7923,7 +7922,8 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.5: {}
+  undici@7.30.5:
+    optional: true
 
   unicode-properties@2.0.2:
     dependencies:

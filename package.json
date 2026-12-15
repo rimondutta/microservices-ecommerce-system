@@ -41,7 +41,7 @@
     "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",
     "dotenv": "^18.0.10",
-    "expo-server-sdk": "^7.0.0",
+    "expo-server-sdk": "^8.0.0",
     "framer-motion": "^14.14.0",
     "gsap": "^3.15.1",
     "jose": "^6.2.15",
