@@ -13,10 +13,10 @@ importers:
         version: 4.0.134(zod@4.6.7)
       '@ai-sdk/react':
         specifier: ^4.0.184
-        version: 4.0.201(react@19.2.4)(zod@4.6.7)
+        version: 4.0.201(react@19.3.1)(zod@4.6.7)
       '@headlessui/react':
         specifier: ^2.2.10
-        version: 2.2.10(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+        version: 2.2.10(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@langchain/core':
         specifier: ^1.5.4
         version: 1.5.4(openai@7.74.0(undici@7.30.5)(zod@4.6.7))
@@ -28,10 +28,10 @@ importers:
         version: 1.8.8(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.5)(zod@4.6.7)))(undici@7.30.5)
       '@react-pdf/renderer':
         specifier: ^4.9.0
-        version: 4.9.2(react@19.2.4)
+        version: 4.9.2(react@19.3.1)
       '@tabler/icons-react':
         specifier: ^3.52.0
-        version: 3.57.0(react@19.2.4)
+        version: 3.57.0(react@19.3.1)
       '@toyhourse/validation':
         specifier: workspace:*
         version: link:packages/validation
@@ -67,7 +67,7 @@ importers:
         version: 7.2.0
       framer-motion:
         specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+        version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       gsap:
         specifier: ^3.15.1
         version: 3.15.1
@@ -79,37 +79,37 @@ importers:
         version: 9.0.3
       lenis:
         specifier: ^1.3.27
-        version: 1.3.30(react@19.2.4)
+        version: 1.3.30(react@19.3.1)
       lottie-react:
         specifier: ^3.1.2
-        version: 3.1.2(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+        version: 3.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.78.0
-        version: 1.91.0(@types/react@19.3.3)(react@19.2.4)
+        version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
       mongoose:
         specifier: ^9.12.1
         version: 9.13.4
       next:
         specifier: ^16.4.6
-        version: 16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+        version: 16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-auth:
         specifier: ^4.24.14
-        version: 4.24.15(next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.2.4))(react@19.2.4))(nodemailer@10.6.6)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+        version: 4.24.15(next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nodemailer@10.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nodemailer:
         specifier: ^10.6.1
         version: 10.6.6
       react:
-        specifier: 19.2.4
-        version: 19.2.4
+        specifier: 19.3.1
+        version: 19.3.1
       react-dom:
         specifier: 19.3.1
-        version: 19.3.1(react@19.2.4)
+        version: 19.3.1(react@19.3.1)
       react-icons:
         specifier: ^5.7.0
-        version: 5.7.0(react@19.2.4)
+        version: 5.7.0(react@19.3.1)
       react-markdown:
         specifier: ^10.1.0
-        version: 10.1.0(@types/react@19.3.3)(react@19.2.4)
+        version: 10.1.0(@types/react@19.3.3)(react@19.3.1)
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1
@@ -133,7 +133,7 @@ importers:
         version: 4.6.7
       zustand:
         specifier: ^5.1.0
-        version: 5.1.0(@types/react@19.3.3)(react@19.2.4)(use-sync-external-store@1.7.0(react@19.2.4))
+        version: 5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     devDependencies:
       '@tailwindcss/postcss':
         specifier: ^4.3.4
@@ -3702,8 +3702,8 @@ packages:
       '@types/react':
         optional: true
 
-  react@19.2.4:
-    resolution: {integrity: sha512-9nfp2hYpCwOjAN+8TZFGhtWEwgvWHXqESH8qT89AT/lWklpLON22Lc8pEtnpsZz7VmawabSU0gCjnj8aC0euHQ==}
+  react@19.3.1:
+    resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
   real-require@1.0.0:
@@ -4262,14 +4262,14 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/react@4.0.201(react@19.2.4)(zod@4.6.7)':
+  '@ai-sdk/react@4.0.201(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@ai-sdk/mcp': 2.0.115(zod@4.6.7)
       '@ai-sdk/provider': 4.0.40
       '@ai-sdk/provider-utils': 5.0.92(zod@4.6.7)
       ai: 7.1.5(zod@4.6.7)
-      react: 19.2.4
-      swr: 2.5.1(react@19.2.4)
+      react: 19.3.1
+      swr: 2.5.1(react@19.3.1)
       throttleit: 2.1.0
     transitivePeerDependencies:
       - zod
@@ -4491,33 +4491,33 @@ snapshots:
       '@floating-ui/core': 1.8.0
       '@floating-ui/utils': 0.2.12
 
-  '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
-  '@floating-ui/react@0.26.28(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@floating-ui/react@0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/utils': 0.2.12
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.12': {}
 
   '@google/generative-ai@0.24.1': {}
 
-  '@headlessui/react@2.2.10(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@headlessui/react@2.2.10(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@floating-ui/react': 0.26.28(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      '@react-aria/focus': 3.22.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      '@react-aria/interactions': 3.28.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      '@tanstack/react-virtual': 3.14.34(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      '@floating-ui/react': 0.26.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-aria/focus': 3.22.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-aria/interactions': 3.28.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.34(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
@@ -4867,22 +4867,22 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@react-aria/focus@3.22.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@react-aria/focus@3.22.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@swc/helpers': 0.5.24
-      react: 19.2.4
-      react-aria: 3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-aria: 3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@react-aria/interactions@3.28.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@react-aria/interactions@3.28.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.2.4)
+      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
       '@swc/helpers': 0.5.24
-      react: 19.2.4
-      react-aria: 3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-aria: 3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
@@ -4924,10 +4924,10 @@ snapshots:
 
   '@react-pdf/primitives@4.4.0': {}
 
-  '@react-pdf/reconciler@2.0.0(react@19.2.4)':
+  '@react-pdf/reconciler@2.0.0(react@19.3.1)':
     dependencies:
       object-assign: 4.1.1
-      react: 19.2.4
+      react: 19.3.1
       scheduler: 0.25.0-rc-603e6108-20241029
 
   '@react-pdf/render@4.7.2':
@@ -4943,14 +4943,14 @@ snapshots:
       parse-svg-path: 0.1.2
       svg-arc-to-cubic-bezier: 3.2.0
 
-  '@react-pdf/renderer@4.9.2(react@19.2.4)':
+  '@react-pdf/renderer@4.9.2(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.19
       '@react-pdf/fns': 3.1.3
       '@react-pdf/font': 4.2.0
       '@react-pdf/layout': 5.2.2
       '@react-pdf/primitives': 4.4.0
-      '@react-pdf/reconciler': 2.0.0(react@19.2.4)
+      '@react-pdf/reconciler': 2.0.0(react@19.3.1)
       '@react-pdf/render': 4.7.2
       '@react-pdf/types': 2.15.0
       events: 3.3.0
@@ -4958,7 +4958,7 @@ snapshots:
       pdfkit: 0.21.0
       prop-types: 15.8.1
       queue: 6.0.2
-      react: 19.2.4
+      react: 19.3.1
 
   '@react-pdf/stylesheet@6.3.4':
     dependencies:
@@ -4988,9 +4988,9 @@ snapshots:
       '@react-pdf/primitives': 4.4.0
       '@react-pdf/stylesheet': 6.3.4
 
-  '@react-types/shared@3.37.1(@types/react@19.3.3)(react@19.2.4)':
+  '@react-types/shared@3.37.1(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      react: 19.2.4
+      react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
 
@@ -5000,10 +5000,10 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tabler/icons-react@3.57.0(react@19.2.4)':
+  '@tabler/icons-react@3.57.0(react@19.3.1)':
     dependencies:
       '@tabler/icons': 3.57.0
-      react: 19.2.4
+      react: 19.3.1
 
   '@tabler/icons@3.57.0': {}
 
@@ -5076,11 +5076,11 @@ snapshots:
       postcss: 8.5.35
       tailwindcss: 4.3.5
 
-  '@tanstack/react-virtual@3.14.34(react-dom@19.3.1(react@19.2.4))(react@19.2.4)':
+  '@tanstack/react-virtual@3.14.34(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tanstack/virtual-core': 3.20.0
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@tanstack/virtual-core@3.20.0': {}
 
@@ -6146,14 +6146,14 @@ snapshots:
     dependencies:
       is-callable: 1.2.7
 
-  framer-motion@14.14.0(react-dom@19.3.1(react@19.2.4))(react@19.2.4):
+  framer-motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       motion-dom: 14.14.0
       motion-utils: 14.7.0
       tslib: 2.9.1
     optionalDependencies:
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   function-bind@1.1.2: {}
 
@@ -6557,9 +6557,9 @@ snapshots:
     dependencies:
       language-subtag-registry: 0.3.23
 
-  lenis@1.3.30(react@19.2.4):
+  lenis@1.3.30(react@19.3.1):
     optionalDependencies:
-      react: 19.2.4
+      react: 19.3.1
 
   levn@0.4.1:
     dependencies:
@@ -6653,11 +6653,11 @@ snapshots:
     dependencies:
       js-tokens: 4.0.0
 
-  lottie-react@3.1.2(react-dom@19.3.1(react@19.2.4))(react@19.2.4):
+  lottie-react@3.1.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       lottie-web: 5.13.0
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   lottie-web@5.13.0: {}
 
@@ -6669,9 +6669,9 @@ snapshots:
     dependencies:
       yallist: 4.0.0
 
-  lucide-react@1.91.0(@types/react@19.3.3)(react@19.2.4):
+  lucide-react@1.91.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
-      react: 19.2.4
+      react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
 
@@ -7110,24 +7110,24 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  next-auth@4.24.15(next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.2.4))(react@19.2.4))(nodemailer@10.6.6)(react-dom@19.3.1(react@19.2.4))(react@19.2.4):
+  next-auth@4.24.15(next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(nodemailer@10.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.29.19
       '@panva/hkdf': 1.2.1
       cookie: 0.7.2
       jose: 4.15.9
-      next: 16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.2.4))(react@19.2.4)
+      next: 16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       oauth: 0.9.15
       openid-client: 5.7.1
       preact: 10.29.8(preact-render-to-string@5.2.6)
       preact-render-to-string: 5.2.6(preact@10.29.8)
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       uuid: 11.1.1
     optionalDependencies:
       nodemailer: 10.6.6
 
-  next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.2.4))(react@19.2.4):
+  next@16.5.1(@babel/core@7.29.19)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.1
       '@next/safe-image-optimization': 0.0.5
@@ -7135,9 +7135,9 @@ snapshots:
       baseline-browser-mapping: 2.11.44
       caniuse-lite: 1.0.30001833
       postcss: 8.5.23
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
-      styled-jsx: 5.1.6(@babel/core@7.29.19)(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      styled-jsx: 5.1.6(@babel/core@7.29.19)(react@19.3.1)
     optionalDependencies:
       '@next/swc-darwin-arm64': 16.5.1
       '@next/swc-darwin-x64': 16.5.1
@@ -7393,34 +7393,34 @@ snapshots:
 
   quick-format-unescaped@4.0.4: {}
 
-  react-aria@3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.2.4))(react@19.2.4):
+  react-aria@3.54.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.2.4)
+      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
       '@swc/helpers': 0.5.24
       aria-hidden: 1.2.6
       clsx: 2.1.1
-      react: 19.2.4
-      react-dom: 19.3.1(react@19.2.4)
-      react-stately: 3.52.0(@types/react@19.3.3)(react@19.2.4)
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-stately: 3.52.0(@types/react@19.3.3)(react@19.3.1)
+      use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  react-dom@19.3.1(react@19.2.4):
+  react-dom@19.3.1(react@19.3.1):
     dependencies:
-      react: 19.2.4
+      react: 19.3.1
       scheduler: 0.28.0
 
-  react-icons@5.7.0(react@19.2.4):
+  react-icons@5.7.0(react@19.3.1):
     dependencies:
-      react: 19.2.4
+      react: 19.3.1
 
   react-is@16.13.1: {}
 
-  react-markdown@10.1.0(@types/react@19.3.3)(react@19.2.4):
+  react-markdown@10.1.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
@@ -7429,7 +7429,7 @@ snapshots:
       hast-util-to-jsx-runtime: 2.3.7
       html-url-attributes: 3.0.1
       mdast-util-to-hast: 13.2.2
-      react: 19.2.4
+      react: 19.3.1
       remark-parse: 11.0.0
       remark-rehype: 11.1.2
       unified: 11.0.5
@@ -7438,19 +7438,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-stately@3.52.0(@types/react@19.3.3)(react@19.2.4):
+  react-stately@3.52.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       '@internationalized/date': 3.12.4
       '@internationalized/number': 3.6.10
       '@internationalized/string': 3.2.10
-      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.2.4)
+      '@react-types/shared': 3.37.1(@types/react@19.3.3)(react@19.3.1)
       '@swc/helpers': 0.5.24
-      react: 19.2.4
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  react@19.2.4: {}
+  react@19.3.1: {}
 
   real-require@1.0.0: {}
 
@@ -7774,10 +7774,10 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.9
 
-  styled-jsx@5.1.6(@babel/core@7.29.19)(react@19.2.4):
+  styled-jsx@5.1.6(@babel/core@7.29.19)(react@19.3.1):
     dependencies:
       client-only: 0.0.1
-      react: 19.2.4
+      react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.19
 
@@ -7787,11 +7787,11 @@ snapshots:
 
   swiper@14.5.0: {}
 
-  swr@2.5.1(react@19.2.4):
+  swr@2.5.1(react@19.3.1):
     dependencies:
       dequal: 2.0.3
-      react: 19.2.4
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)
 
   tabbable@6.5.3: {}
 
@@ -8007,9 +8007,9 @@ snapshots:
       querystringify: 2.2.0
       requires-port: 1.0.0
 
-  use-sync-external-store@1.7.0(react@19.2.4):
+  use-sync-external-store@1.7.0(react@19.3.1):
     dependencies:
-      react: 19.2.4
+      react: 19.3.1
 
   uuid@11.1.1: {}
 
@@ -8091,10 +8091,10 @@ snapshots:
 
   zod@4.6.7: {}
 
-  zustand@5.1.0(@types/react@19.3.3)(react@19.2.4)(use-sync-external-store@1.7.0(react@19.2.4)):
+  zustand@5.1.0(@types/react@19.3.3)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     optionalDependencies:
       '@types/react': 19.3.3
-      react: 19.2.4
-      use-sync-external-store: 1.7.0(react@19.2.4)
+      react: 19.3.1
+      use-sync-external-store: 1.7.0(react@19.3.1)
 
   zwitch@2.0.4: {}
