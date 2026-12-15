@@ -14,7 +14,7 @@
     "@fastify/helmet": "^13.0.1",
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
-    "@nestjs/platform-fastify": "^11.1.0",
+    "@nestjs/platform-fastify": "^12.6.3",
     "fastify": "^5.2.0",
     "@toyhourse/config": "workspace:*",
     "@toyhourse/contracts": "workspace:*",
