@@ -15,11 +15,11 @@
     "@toyhourse/logger": "workspace:*",
     "@toyhourse/observability": "workspace:*",
     "@toyhourse/service-kit": "workspace:*",
-    "amqplib": "^0.10.5",
+    "amqplib": "^2.4.4",
     "mongoose": "^9.13.4"
   },
   "devDependencies": {
-    "@types/amqplib": "^0.10.7",
+    "@types/amqplib": "^2.2.1",
     "@types/node": "^26",
     "typescript": "^5"
   }
