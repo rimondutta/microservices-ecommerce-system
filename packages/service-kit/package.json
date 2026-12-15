@@ -17,7 +17,7 @@
     "test": "node --test dist/*.test.js"
   },
   "dependencies": {
-    "@nestjs/common": "^11.1.0",
+    "@nestjs/common": "^12.6.3",
     "@toyhourse/contracts": "workspace:*",
     "@toyhourse/logger": "workspace:*",
     "@toyhourse/observability": "workspace:*",
