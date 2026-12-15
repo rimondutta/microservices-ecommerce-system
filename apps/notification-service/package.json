@@ -33,6 +33,6 @@
   "devDependencies": {
     "@types/node": "^26",
     "@types/nodemailer": "^8.0.2",
-    "typescript": "^5"
+    "typescript": "^6"
   }
 }
