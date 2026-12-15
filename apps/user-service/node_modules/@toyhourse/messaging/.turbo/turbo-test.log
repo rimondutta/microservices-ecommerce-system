@@ -1,0 +1,14 @@
+
+> @toyhourse/messaging@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\packages\messaging
+> node --test dist/messaging.test.js
+
+✔ OutboxRelayWorker publishes pending events with confirms and dead-letters persistent failures (8.2686ms)
+✔ dispatchConsumerMessage enforces idempotency, TTL retries, and DLQ nack on maxRetries (2.5994ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3547.1357

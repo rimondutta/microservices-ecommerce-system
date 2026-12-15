@@ -1,0 +1,236 @@
+{
+  "rabbit_version": "3.13",
+  "vhosts": [
+    { "name": "/" }
+  ],
+  "exchanges": [
+    {
+      "name": "ecommerce.events",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "ecommerce.events.retry",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "ecommerce.events.dlx",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "notification.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "ecommerce.events.dlx",
+        "x-dead-letter-routing-key": "notification.events.dlq"
+      }
+    },
+    {
+      "name": "notification.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "order.payment.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "ecommerce.events.dlx",
+        "x-dead-letter-routing-key": "order.payment.events.dlq"
+      }
+    },
+    {
+      "name": "order.payment.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "inventory.order.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "ecommerce.events.dlx",
+        "x-dead-letter-routing-key": "inventory.order.events.dlq"
+      }
+    },
+    {
+      "name": "inventory.order.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "catalog.stock.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "ecommerce.events.dlx",
+        "x-dead-letter-routing-key": "catalog.stock.events.dlq"
+      }
+    },
+    {
+      "name": "catalog.stock.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    },
+    {
+      "name": "user.order.events",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "ecommerce.events.dlx",
+        "x-dead-letter-routing-key": "user.order.events.dlq"
+      }
+    },
+    {
+      "name": "user.order.events.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "notification.events",
+      "destination_type": "queue",
+      "routing_key": "order.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "notification.events",
+      "destination_type": "queue",
+      "routing_key": "order.#",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "notification.events",
+      "destination_type": "queue",
+      "routing_key": "notification.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "order.payment.events",
+      "destination_type": "queue",
+      "routing_key": "payment.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "inventory.order.events",
+      "destination_type": "queue",
+      "routing_key": "product.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "inventory.order.events",
+      "destination_type": "queue",
+      "routing_key": "order.cancelled",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "inventory.order.events",
+      "destination_type": "queue",
+      "routing_key": "payment.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "catalog.stock.events",
+      "destination_type": "queue",
+      "routing_key": "stock.*",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events.dlx",
+      "vhost": "/",
+      "destination": "notification.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "notification.events.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events.dlx",
+      "vhost": "/",
+      "destination": "order.payment.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "order.payment.events.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events.dlx",
+      "vhost": "/",
+      "destination": "inventory.order.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "inventory.order.events.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events.dlx",
+      "vhost": "/",
+      "destination": "catalog.stock.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "catalog.stock.events.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events",
+      "vhost": "/",
+      "destination": "user.order.events",
+      "destination_type": "queue",
+      "routing_key": "order.created",
+      "arguments": {}
+    },
+    {
+      "source": "ecommerce.events.dlx",
+      "vhost": "/",
+      "destination": "user.order.events.dlq",
+      "destination_type": "queue",
+      "routing_key": "user.order.events.dlq",
+      "arguments": {}
+    }
+  ]
+}

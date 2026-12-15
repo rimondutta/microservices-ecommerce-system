@@ -1,0 +1,26 @@
+{
+  "name": "@toyhourse/messaging",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/messaging.test.js"
+  },
+  "dependencies": {
+    "@toyhourse/contracts": "workspace:*",
+    "@toyhourse/logger": "workspace:*",
+    "@toyhourse/observability": "workspace:*",
+    "@toyhourse/service-kit": "workspace:*",
+    "amqplib": "^0.10.5",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.7",
+    "@types/node": "^26",
+    "typescript": "^5"
+  }
+}

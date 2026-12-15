@@ -1,0 +1,13 @@
+
+> @toyhourse/service-kit@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\packages\service-kit
+> node --test dist/*.test.js
+
+✔ service-kit signs and verifies internal service tokens cleanly (1.8984ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 557.7503

@@ -1,0 +1,54 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  monorepo-checks:
+    name: Build, Typecheck & Test Monorepo
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+
+      - name: Setup Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build, Typecheck & Test Packages and Microservices
+        run: pnpm exec turbo run build typecheck test --filter=./packages/* --filter=./apps/*
+
+      - name: Storefront TypeScript Check
+        run: pnpm run typecheck
+
+      - name: Storefront Security & Concurrency Unit Tests
+        run: pnpm test
+
+      - name: Lint Modified API Routes & Auth
+        run: |
+          pnpm exec eslint src/lib/auth.ts src/app/api/v1/orders/route.ts src/app/api/auth/forgot-password/route.ts src/app/api/auth/mobile/login/route.ts src/app/api/notifications src/app/api/mobile/push-token/route.ts
+
+      - name: Validate Docker Compose Topology
+        run: docker compose config --quiet
+
+      - name: Security Audit (High+)
+        run: pnpm audit --audit-level=high

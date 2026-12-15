@@ -1,0 +1,18 @@
+
+> @toyhourse/api-gateway@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\api-gateway
+> node --test dist/gateway.test.js
+
+✔ Strangler Fig router defaults to monolith and shifts cleanly when flags enabled (0.8943ms)
+✔ Internal service HMAC token signs and verifies within replay window (0.6993ms)
+✔ CORS helper enforces allowlist in production (0.1838ms)
+✔ JwtVerifierService validates valid Bearer token and rejects tampered ones (11.5556ms)
+{"timestamp":"2026-12-13T16:31:07.290Z","level":"security","service":"api-gateway","message":"Rejected invalid Bearer [REDACTED] at gateway","correlationId":"8701ca43-14ee-42c8-bf1b-7b3d8c85cee8","meta":{"pathname":"/api/orders","ip":"127.0.0.1"}}
+✔ API Gateway boots with Fastify, proxies requests, strips spoofed headers, and signs internal HMAC (901.1811ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2900.8178

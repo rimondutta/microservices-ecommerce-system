@@ -1,0 +1,14 @@
+
+> @toyhourse/catalog-service@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\catalog-service
+> node --test dist/catalog.test.js
+
+✔ CatalogService lists products, filters invalid batch IDs, and emits PRODUCT_CREATED outbox on admin create (4.784ms)
+✔ CatalogCacheService coalesces stampedes, serves Redis hits, and fails open via circuit breaker (52.5263ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 979.8812

@@ -1,0 +1,13 @@
+
+> @toyhourse/notification-service@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\notification-service
+> node --test dist/notification.test.js
+
+✔ NotificationService dispatches inbox, push, email, and telegram idempotently for ORDER_CREATED and OTP requests (16.8922ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2001.325

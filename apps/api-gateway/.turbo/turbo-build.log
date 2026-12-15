@@ -1,0 +1,4 @@
+
+> @toyhourse/api-gateway@0.1.0 build C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\api-gateway
+> tsc -p tsconfig.json
+

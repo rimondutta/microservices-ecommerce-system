@@ -1,0 +1,15 @@
+
+> @toyhourse/order-service@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\order-service
+> node --test dist/order.test.js
+
+✔ pricing helpers compute authoritative totals, shipping, coupons, and masked tracking PII (2.4392ms)
+✔ OrderService creates COD order with server pricing, commits inventory, supports idempotency, and releases on admin cancel (15.7835ms)
+✔ OrderService compensates coupon and inventory reservation if order persistence fails (2.0576ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2543.1536

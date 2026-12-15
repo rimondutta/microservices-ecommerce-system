@@ -1,0 +1,22 @@
+# Implementation Progress Tracker
+
+Tracks execution of security hardening, database/cache optimization, Strangler Fig cutover, and verification deliverables across all phases.
+
+| Workflow Phase | Item | Status | Verification Evidence |
+| :--- | :--- | :---: | :--- |
+| **Phase A** | Phase 0 Discovery & Baseline Docs (`SECURITY_AUDIT.md`, `PERFORMANCE_AUDIT.md`, `MICROSERVICES_MIGRATION_PLAN.md`, `IMPLEMENTATION_TRACKER.md`) | **Done** | Full repository audit completed; 4 baseline docs authored. |
+| **Phase B** | **SEC-01**: Mask AI API keys in `GET`/`PUT /api/admin/ai-settings` & preserve encrypted DB values | **Done** | Verified via `src/lib/ai/settings-sanitizer.ts` (`formatSafeAiSettingsResponse`, `resolveUpdatedProviderKey`) & `SEC-01` regression test in `tests/security-hardening.test.mjs`. |
+| **Phase B** | **SEC-02**: SSRF URL/DNS/IPv4/IPv6/redirect & header allowlist protection for custom AI providers (`chat`, `ai-settings/test`, `custom.ts`) | **Done** | Verified via `packages/validation/src/ssrf.ts` (`assertSafeExternalUrl`, `sanitizeCustomHeaders`), `src/lib/ai/providers/custom.ts`, & `SEC-02` SSRF tests in `packages/validation` + `tests/security-hardening.test.mjs`. |
+| **Phase B** | **SEC-03**: Harden `/api/admin/invite`, `/api/auth/accept-invite`, & `/api/admin/users` (CSPRNG + hashed expiry tokens, >=12-char passwords, no plaintext passwords in JSON, remove stale domain) | **Done** | Verified via `src/lib/security/password.ts`, `src/models/User.ts`, & `SEC-03` regression tests in `tests/security-hardening.test.mjs`. |
+| **Phase B** | **SEC-04**: Fail-closed production encryption in `src/lib/ai/crypto.ts` with `v2:` scrypt/AES-256-GCM + rotated legacy decryption | **Done** | Verified via `src/lib/ai/crypto.ts` & `SEC-04` key-rotation/fail-closed test in `tests/security-hardening.test.mjs`. |
+| **Phase C** | **SEC-05**: Bound & authorize `import-csv` (`GET`/`POST`, 2MB/500-row limits, Zod validation, `bulkWrite`) + neutralize spreadsheet formula injection in `escapeCsvCell` | **Done** | Verified via `src/lib/csvHelper.ts`, `src/app/api/admin/products/import-csv/route.ts`, & `SEC-05` test in `tests/security-hardening.test.mjs`. |
+| **Phase C** | **SEC-06 / SEC-07 / SEC-08**: Enforce strict CORS allowlist on all legacy product/category/review APIs, rate-limit `/api/auth/mobile/google`, `/api/admin/invite`, `/api/auth/accept-invite` in `proxy.ts` & Gateway, disable `/api/store/products/test` (`404`) | **Done** | Verified via `src/lib/cors.ts`, `src/proxy.ts`, `apps/api-gateway/src/routing/route-resolver.ts`, & `SEC-06` test in `tests/security-hardening.test.mjs`. |
+| **Phase D** | **PERF-01 / PERF-02 / PERF-03**: Replace full-collection category `$lookup` pipelines in `/api/products`, `/api/store/products`, `/api/v1/products` with indexed `Category.findOne` + `Product.find`; add SHA-256 key hashing, single-flight coalescing & Redis circuit breaker in `src/lib/cache.ts`; paginate `admin/customers` (`src/app/api/admin/customers/route.ts` & `apps/user-service`) | **Done** | Verified via `PERF-02` concurrency/circuit-breaker test (`10 -> 1` coalescing) in `tests/security-hardening.test.mjs` & `apps/user-service` tests. |
+| **Phase E–G** | Verify Strangler Fig Gateway routing, Checkout/Payment/Inventory/RabbitMQ integration & BFF wiring (`src/lib/internal-service.ts`, `.env.example`) | **Done** | `turbo run build typecheck test --filter=./packages/* --filter=./apps/* --force` passed 48/48 tasks. |
+| **Phase H–I** | Author Final Reports (`SECURITY_FIX_REPORT.md`, `PERFORMANCE_OPTIMIZATION_REPORT.md`, `MICROSERVICES_MIGRATION_REPORT.md`, `PRODUCTION_READINESS_REPORT.md`), execute full verification & build | **Done** | `pnpm test` (25/25), `pnpm run typecheck`, scoped `eslint` (0 errors), `next build` (91/91), `pnpm audit`, `docker compose config --quiet`, `pnpm run env:check` passed. |
+
+---
+
+## Remaining Operator / Environment Action Items
+- Cloud production secrets (`NEXTAUTH_URL` HTTPS domain, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and dedicated `AI_SETTINGS_ENCRYPTION_KEY`) remain operator-supplied outside git before live production deployment.
+- Untouched legacy storefront/dashboard React UI files (`src/app/(dashboard)/**`, `src/components/**`) retain pre-existing repository ESLint rules outside the hardened backend/API/microservice scope; all modified source files pass `eslint` with 0 errors and 0 warnings.

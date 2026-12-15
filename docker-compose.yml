@@ -1,0 +1,387 @@
+# Shared Local Development Infrastructure & Application Stack
+# Security: Internal databases, Redis, RabbitMQ, and monitoring bind strictly to 127.0.0.1.
+
+services:
+  # Existing Next.js Storefront & Admin Monolith/BFF (preserved)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommerce-app
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    env_file:
+      - path: .env
+        required: false
+    networks:
+      - ecommerce-net
+
+  # NestJS + Fastify API Gateway (Strangler Fig ingress)
+  api-gateway:
+    build:
+      context: .
+      dockerfile: apps/api-gateway/Dockerfile
+    container_name: ecommerce-api-gateway
+    profiles: ["gateway"]
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-4000}:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-dev_redis_change_me}@redis:6379
+      - LEGACY_MONOLITH_URL=http://app:3000
+      - AUTH_SERVICE_URL=http://auth-service:4001
+      - USER_SERVICE_URL=http://user-service:4002
+      - CATALOG_SERVICE_URL=http://catalog-service:4003
+      - INVENTORY_SERVICE_URL=http://inventory-service:4004
+      - ORDER_SERVICE_URL=http://order-service:4005
+      - PAYMENT_SERVICE_URL=http://payment-service:4006
+      - PROMOTION_SERVICE_URL=http://promotion-service:4007
+      - NOTIFICATION_SERVICE_URL=http://notification-service:4008
+    env_file:
+      - path: infrastructure/env/api-gateway.env
+        required: false
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Auth Microservice (auth_db)
+  auth-service:
+    build:
+      context: .
+      dockerfile: apps/auth-service/Dockerfile
+    container_name: ecommerce-auth-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4001:4001"
+    environment:
+      - NODE_ENV=production
+      - PORT=4001
+      - MONGODB_URI=mongodb://mongodb:27017/auth_db?replicaSet=rs0
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/auth-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Catalog Microservice (catalog_db)
+  catalog-service:
+    build:
+      context: .
+      dockerfile: apps/catalog-service/Dockerfile
+    container_name: ecommerce-catalog-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4003:4003"
+    environment:
+      - NODE_ENV=production
+      - PORT=4003
+      - MONGODB_URI=mongodb://mongodb:27017/catalog_db?replicaSet=rs0
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-dev_redis_change_me}@redis:6379
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/catalog-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Inventory Microservice (inventory_db)
+  inventory-service:
+    build:
+      context: .
+      dockerfile: apps/inventory-service/Dockerfile
+    container_name: ecommerce-inventory-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4004:4004"
+    environment:
+      - NODE_ENV=production
+      - PORT=4004
+      - MONGODB_URI=mongodb://mongodb:27017/inventory_db?replicaSet=rs0
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/inventory-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Order Microservice (orders_db)
+  order-service:
+    build:
+      context: .
+      dockerfile: apps/order-service/Dockerfile
+    container_name: ecommerce-order-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4005:4005"
+    environment:
+      - NODE_ENV=production
+      - PORT=4005
+      - MONGODB_URI=mongodb://mongodb:27017/orders_db?replicaSet=rs0
+      - CATALOG_SERVICE_URL=http://catalog-service:4003
+      - INVENTORY_SERVICE_URL=http://inventory-service:4004
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/order-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      catalog-service:
+        condition: service_started
+      inventory-service:
+        condition: service_started
+    networks:
+      - ecommerce-net
+
+  # Payment Microservice (payments_db)
+  payment-service:
+    build:
+      context: .
+      dockerfile: apps/payment-service/Dockerfile
+    container_name: ecommerce-payment-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4006:4006"
+    environment:
+      - NODE_ENV=production
+      - PORT=4006
+      - MONGODB_URI=mongodb://mongodb:27017/payments_db?replicaSet=rs0
+      - ORDER_SERVICE_URL=http://order-service:4005
+      - CATALOG_SERVICE_URL=http://catalog-service:4003
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/payment-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      order-service:
+        condition: service_started
+    networks:
+      - ecommerce-net
+
+  # User Microservice (users_db)
+  user-service:
+    build:
+      context: .
+      dockerfile: apps/user-service/Dockerfile
+    container_name: ecommerce-user-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4002:4002"
+    environment:
+      - NODE_ENV=production
+      - PORT=4002
+      - MONGODB_URI=mongodb://mongodb:27017/users_db?replicaSet=rs0
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/user-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Promotion Microservice (promotions_db)
+  promotion-service:
+    build:
+      context: .
+      dockerfile: apps/promotion-service/Dockerfile
+    container_name: ecommerce-promotion-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4007:4007"
+    environment:
+      - NODE_ENV=production
+      - PORT=4007
+      - MONGODB_URI=mongodb://mongodb:27017/promotions_db?replicaSet=rs0
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/promotion-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - ecommerce-net
+
+  # Notification Microservice (notifications_db)
+  notification-service:
+    build:
+      context: .
+      dockerfile: apps/notification-service/Dockerfile
+    container_name: ecommerce-notification-service
+    profiles: ["services"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4008:4008"
+    environment:
+      - NODE_ENV=production
+      - PORT=4008
+      - MONGODB_URI=mongodb://mongodb:27017/notifications_db?replicaSet=rs0
+      - USER_SERVICE_URL=http://user-service:4002
+      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-ecommerce}:${RABBITMQ_PASSWORD:-dev_rabbit_change_me}@rabbitmq:5672
+    env_file:
+      - path: infrastructure/env/notification-service.env
+        required: false
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      user-service:
+        condition: service_started
+    networks:
+      - ecommerce-net
+
+  # Local MongoDB Replica Set (supports ACID transactions & Change Streams)
+  mongodb:
+    image: mongo:7.0
+    container_name: ecommerce-mongodb
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:${MONGO_HOST_PORT:-27018}:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./infrastructure/docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - ecommerce-net
+
+  # Local Redis 7 (Caching, Rate Limiting, Distributed Locks)
+  redis:
+    image: redis:7.4-alpine
+    container_name: ecommerce-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf", "--requirepass", "${REDIS_PASSWORD:-dev_redis_change_me}"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+      - ./infrastructure/redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD:-dev_redis_change_me} ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ecommerce-net
+
+  # Local RabbitMQ Broker with Durable Exchanges, Retry, and DLQ Topology
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: ecommerce-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-ecommerce}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-dev_rabbit_change_me}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      - ./infrastructure/rabbitmq/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
+      - ./infrastructure/rabbitmq/definitions.json:/etc/rabbitmq/definitions.json:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - ecommerce-net
+
+  # Prometheus Metrics Scraper (optional profile: monitoring)
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: ecommerce-prometheus
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/monitoring/alert.rules.yml:/etc/prometheus/alert.rules.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - ecommerce-net
+
+  # Grafana Dashboards (optional profile: monitoring)
+  grafana:
+    image: grafana/grafana:11.3.0
+    container_name: ecommerce-grafana
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-dev_grafana_change_me}
+    ports:
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infrastructure/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - ecommerce-net
+
+volumes:
+  mongo_data:
+  redis_data:
+  rabbitmq_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  ecommerce-net:
+    driver: bridge

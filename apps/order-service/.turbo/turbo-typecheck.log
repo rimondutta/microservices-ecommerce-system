@@ -1,0 +1,4 @@
+
+> @toyhourse/order-service@0.1.0 typecheck C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\order-service
+> tsc -p tsconfig.json --noEmit
+

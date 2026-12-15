@@ -1,0 +1,48 @@
+groups:
+  - name: toyhourse-microservices
+    rules:
+      - alert: MicroserviceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Microservice {{ $labels.job }} is unreachable"
+          description: "Prometheus cannot scrape {{ $labels.instance }} for 1 minute."
+
+      - alert: HighHttp5xxErrorRate
+        expr: |
+          (
+            sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum by (service) (rate(http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.service }}"
+          description: "More than 5% of requests on {{ $labels.service }} returned 5xx over the last 5 minutes."
+
+      - alert: HighRequestLatency
+        expr: |
+          (
+            sum by (service) (rate(http_request_duration_seconds_sum[5m]))
+            /
+            clamp_min(sum by (service) (rate(http_request_duration_seconds_count[5m])), 0.001)
+          ) > 1.0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated average latency (>1s) on {{ $labels.service }}"
+          description: "Average response latency exceeded 1s for 5 minutes."
+
+      - alert: RedisCacheFallbackActive
+        expr: rate(cache_operations_total{operation="fallback"}[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Catalog Redis circuit-breaker fallback active"
+          description: "Catalog service is experiencing Redis errors and falling back directly to MongoDB."

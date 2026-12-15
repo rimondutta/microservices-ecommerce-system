@@ -1,0 +1,4 @@
+
+> @toyhourse/payment-service@0.1.0 build C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\payment-service
+> tsc -p tsconfig.json
+

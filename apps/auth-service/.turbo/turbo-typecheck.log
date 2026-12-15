@@ -1,0 +1,4 @@
+
+> @toyhourse/auth-service@0.1.0 typecheck C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\auth-service
+> tsc -p tsconfig.json --noEmit
+

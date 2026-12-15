@@ -1,0 +1,14 @@
+
+> @toyhourse/auth-service@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\auth-service
+> node --test dist/auth.test.js
+
+✔ AuthService register locks role to customer and login returns verifiable JWT (783.1783ms)
+✔ AuthService forgotPassword prevents enumeration and queues outbox OTP reset (1070.5962ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4323.7125

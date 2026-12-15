@@ -1,0 +1,13 @@
+
+> @toyhourse/inventory-service@0.1.0 test C:\Users\PC\Desktop\rimon-dutta\ecommerce-app-v1\apps\inventory-service
+> node --test dist/inventory.test.js
+
+✔ InventoryService prevents overselling, supports idempotency, rolls back multi-item failure, and releases stock (13.1257ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2671.7231
