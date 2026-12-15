@@ -21,7 +21,7 @@
     "@toyhourse/logger": "workspace:*",
     "@toyhourse/observability": "workspace:*",
     "@toyhourse/validation": "workspace:*",
-    "ioredis": "^5.6.1",
+    "ioredis": "^6.1.1",
     "jose": "^6.3.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
